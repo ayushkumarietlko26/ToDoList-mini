@@ -28,6 +28,7 @@ function addTask() {
 
         markBtn.onclick = function(){
             let h = document.getElementById("heading");
+            h.classList.toggle("markdone")
             taskli.classList.toggle("markdone");
         }
 
@@ -42,46 +43,3 @@ function addTask() {
     }
 
 }
-
-function saveTasks() {
-    let tasks = [];
-    let items = document.querySelectorAll("#taskList li");
-    for (let i = 0; i < items.length; i++) {
-        tasks.push({
-            text: items[i].childNodes[0].textContent,
-            done: items[i].classList.contains("markdone")
-        });
-    }
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-}
-
-function loadTasks() {
-    let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
-    for (let i = 0; i < tasks.length; i++) {
-        document.getElementById("taskInput").value = tasks[i].text;
-        addTask();
-        if (tasks[i].done) {
-            let items = document.querySelectorAll("#taskList li");
-            items[items.length - 1].classList.add("markdone");
-        }
-    }
-    document.getElementById("taskInput").value = "";
-}
-
-let loading = false;
-let observer = new MutationObserver(function () {
-    if (!loading) {
-        saveTasks();
-    }
-});
-
-observer.observe(document.getElementById("taskList"), {
-    childList: true,
-    subtree: true,
-    attributes: true,
-    attributeFilter: ["class"]
-});
-
-loading = true;
-loadTasks();
-loading = false;
