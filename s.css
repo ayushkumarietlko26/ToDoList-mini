@@ -1,0 +1,14 @@
+.btn1{
+    background-color:yellow;
+}
+.btn2{
+    color:greenyellow
+}
+
+.markdone{
+    text-decoration:line-through;
+}
+
+.markRed{
+    background-color:red;
+}
